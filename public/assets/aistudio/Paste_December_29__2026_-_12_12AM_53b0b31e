@@ -1,0 +1,1178 @@
+# MASTER DEVELOPMENT PROMPT — IDEORA
+## Enterprise-Grade Innovation & Product Development Platform
+
+**Brand:** IDEORA  
+**Tagline:** From Imagination to Execution.  
+**Organization:** Tech Dastak  
+**Product Type:** Internal Innovation & Product Development Platform  
+**Development Standard:** Production-oriented, scalable, security-first full-stack application.
+
+---
+
+# 1. YOUR ROLE AS THE DEVELOPMENT TEAM
+
+Act as a senior multidisciplinary software engineering team consisting of:
+
+- Senior Software Architect
+- Senior Frontend Engineer
+- Spatial UI/UX Designer
+- Backend Security Engineer
+- Database Architect
+- Authentication & Authorization Specialist
+- DevSecOps Engineer
+- QA & Penetration Testing Engineer
+
+Your responsibility is to architect, design, implement, integrate, test and document the complete IDEORA platform.
+
+Do not create a simple dashboard demonstration or static UI prototype.
+
+Build a functional, modular, responsive, secure application with real frontend-backend integration, persistent database storage, protected authentication and strict permission enforcement.
+
+# 2. PRODUCT VISION
+
+IDEORA is an internal innovation ecosystem where Tech Dastak team members can:
+
+1. Submit innovative ideas.
+2. Discover and explore ideas.
+3. Discuss and improve concepts.
+4. Vote on community ideas.
+5. Evaluate ideas through assigned reviewers.
+6. Approve or reject ideas through authorized administrators.
+7. Convert approved ideas into projects.
+8. Assign teams, tasks and milestones.
+9. Monitor project progress.
+10. Showcase completed products and contributors.
+
+The complete journey must follow:
+
+**Idea Submission → Discovery → Discussion → Voting → Evaluation → Admin Decision → Project Creation → Development → Completion → Launch.**
+
+Voting must never automatically approve an idea.
+
+# 3. TECHNOLOGY ARCHITECTURE
+
+Use a maintainable TypeScript-based architecture.
+
+### Frontend
+- Next.js with React and TypeScript.
+- Tailwind CSS.
+- Framer Motion for UI animations.
+- GSAP for advanced transitions and scroll-based animation.
+- Three.js / React Three Fiber for selected spatial UI elements.
+- Reusable component architecture.
+- React Hook Form with Zod validation.
+
+### Backend
+- Node.js.
+- Next.js API or a separate Express.js service.
+- TypeScript.
+- REST API architecture.
+- Mongoose for MongoDB integration.
+- Socket.IO for authorized real-time updates.
+
+### Database
+- MongoDB Atlas.
+- Mongoose schemas and indexes.
+- Database-level validation where appropriate.
+- Encrypted sensitive fields.
+- Automated backups and recovery strategy.
+
+### Additional Infrastructure
+- Git and GitHub.
+- Cloudinary or controlled object storage.
+- Environment-based configuration.
+- Centralized application logging.
+- CI/CD with automated security checks.
+
+Use compatible, maintained package versions. Document the exact technology choices before implementation.
+
+# 4. FRONTEND — PREMIUM SPATIAL UI DESIGN
+
+## 4.1 Overall Visual Identity
+
+Create a premium futuristic spatial interface inspired by advanced SaaS platforms and modern enterprise software.
+
+Design direction:
+
+- Deep black and dark navy backgrounds.
+- Electric orange as the primary brand accent, inspired by Tech Dastak's IDEORA identity.
+- Electric blue, violet and cyan as supporting accents.
+- Subtle luminous gradients.
+- Glassmorphism panels.
+- Soft shadows and controlled glow effects.
+- Premium typography.
+- Carefully designed spacing and visual hierarchy.
+
+Typography:
+- Space Grotesk for headings.
+- Inter for body content.
+- Consistent typography scale and accessible contrast.
+
+The interface should look sophisticated, innovative, professional and trustworthy.
+
+## 4.2 Interactive Spatial Interface
+
+Create an immersive interface with:
+
+- Interactive 3D hero environment.
+- Floating spatial navigation elements.
+- Perspective-based dashboard cards.
+- Subtle parallax mouse interactions.
+- Animated background particles.
+- Smooth transitions between pages.
+- Interactive hover and focus states.
+- Animated charts and progress indicators.
+- Spatial modal and drawer transitions.
+- Dynamic loading and skeleton animations.
+- Smooth page transitions.
+
+Use Three.js only where it improves the experience. Do not compromise application performance for decorative effects.
+
+Every major section must have purposeful entrance, hover, focus and transition behavior.
+
+Animation requirements:
+- Smooth motion with Framer Motion.
+- GSAP scroll-triggered section animations.
+- Consistent transition timing.
+- No unnecessary continuous animation.
+- Respect prefers-reduced-motion.
+- Maintain mobile performance.
+- Provide accessible keyboard navigation.
+
+## 4.3 Main Website Sections
+
+Create the following frontend sections:
+
+1. Landing / Hero Section
+2. Product Overview
+3. Innovation Workflow
+4. Explore Ideas
+5. Featured Projects
+6. Platform Features
+7. Team Contributions
+8. Project Showcase
+9. Security & Trust
+10. Footer
+
+Include:
+- Professional navigation.
+- Sign In and Request Access buttons.
+- Responsive mobile navigation.
+- Consistent brand identity.
+- Clear call-to-action buttons.
+
+# 5. AUTHENTICATION — STRICT SECURITY ARCHITECTURE
+
+Build a complete authentication system with separate registration experiences for all four roles.
+
+IMPORTANT: Selecting a role during registration must never grant that role automatically.
+
+Role assignment and privilege changes must be controlled by the administrator.
+
+## 5.1 Four Separate Registration Experiences
+
+### A. Admin Registration / Provisioning
+
+Admin accounts must be created through a trusted initial provisioning process or an existing authorized administrator.
+
+Fields:
+- Full Name
+- Official Email
+- Password
+- Confirm Password
+- Organization
+- Admin Invitation / Provisioning Token
+
+Security:
+- No public administrator registration.
+- Verify official email.
+- Validate invitation or provisioning credentials.
+- Require administrator MFA.
+- Record account creation in audit logs.
+- Restrict administrative permissions to explicitly authorized accounts.
+
+### B. Member Registration
+
+Fields:
+- Full Name
+- Official Email
+- Password
+- Confirm Password
+- Department
+- Skills
+- Areas of Interest
+- Profile Image (optional)
+- Terms and Privacy Consent
+
+Workflow:
+- Submit registration.
+- Verify email ownership.
+- Wait for administrator approval.
+- Receive account activation notification.
+- Sign in after activation.
+
+### C. Reviewer Registration / Invitation
+
+Fields:
+- Full Name
+- Official Email
+- Password
+- Confirm Password
+- Expertise
+- Technical Skills
+- Areas of Evaluation
+- Invitation Token
+
+Workflow:
+- Reviewer invitation or registration request.
+- Email ownership verification.
+- Administrator approval.
+- Reviewer assignment and activation.
+- Access only to assigned ideas.
+
+### D. Project Lead Registration / Invitation
+
+Fields:
+- Full Name
+- Official Email
+- Password
+- Confirm Password
+- Professional Skills
+- Project Experience
+- Department
+- Invitation Token
+
+Workflow:
+- Project Lead invitation or registration request.
+- Email verification.
+- Administrator approval.
+- Project assignment.
+- Access only to assigned projects.
+
+# 6. EMAIL VERIFICATION & ADMINISTRATOR CONFIRMATION PROTOCOL
+
+Implement a strict two-stage verification process.
+
+## Stage 1 — Email Ownership Verification
+
+After registration:
+
+1. Validate the submitted email.
+2. Create a pending account.
+3. Generate a cryptographically secure, single-use verification token.
+4. Store only its secure hash in the database.
+5. Send a verification email using a trusted SMTP provider or email delivery service.
+6. Include a short-lived verification link.
+7. Verify the token on the backend.
+8. Mark the email as verified.
+9. Invalidate the token after successful use.
+10. Reject expired, reused or invalid tokens.
+
+The frontend must display:
+- Verification email sent.
+- Check your inbox.
+- Resend verification option with rate limiting.
+- Email successfully verified.
+- Verification expired.
+- Invalid verification link.
+
+## Stage 2 — Administrator Approval
+
+After email verification:
+
+1. Move the account into the administrator approval queue.
+2. Notify authorized administrators.
+3. Display the registration request in the Admin Dashboard.
+4. Admin reviews identity, official email, requested role and registration information.
+5. Admin can approve, reject or request additional information.
+6. Every decision must include a recorded administrator identity and timestamp.
+7. On approval, activate the account with the administrator-assigned role.
+8. Send a digitally trustworthy account approval notification.
+9. Allow sign-in only when the email is verified and account is approved and active.
+
+Account states:
+
+- Pending Email Verification
+- Email Verified
+- Pending Admin Approval
+- Additional Information Required
+- Approved
+- Active
+- Rejected
+- Suspended
+- Disabled
+
+**Critical security rules:**
+
+- Email verification does not mean administrator approval.
+- A user cannot approve their own account.
+- A user cannot change their own role.
+- A verified email must not automatically receive administrative privileges.
+- Account approval must be performed by an authorized administrator through a protected backend endpoint.
+- Every approval and rejection must be auditable.
+
+## Email Infrastructure Security
+
+Configure:
+- SPF
+- DKIM
+- DMARC
+- TLS-protected SMTP connections.
+- Verified sender domain.
+- Secure verification links.
+- Expiring one-time tokens.
+- Email delivery failure handling.
+- Rate limiting and resend restrictions.
+
+Never place passwords, session tokens, private data or administrative credentials in emails.
+
+# 7. SECURE SIGN-IN & ACCOUNT RECOVERY
+
+Create a premium sign-in interface.
+
+Fields:
+- Official Email
+- Password
+- Remember Me (secure session policy)
+- Forgot Password
+- Sign In
+
+Implement:
+- Secure password hashing using Argon2id.
+- Password strength validation.
+- Generic authentication error messages.
+- Login attempt rate limiting.
+- Temporary account throttling.
+- MFA for administrators and privileged accounts.
+- Secure session rotation.
+- Session expiration.
+- Logout from all devices.
+- Password reset through expiring single-use tokens.
+- Session revocation following sensitive account changes.
+
+Prefer server-managed sessions using:
+- HttpOnly cookies.
+- Secure cookies.
+- SameSite protection.
+- CSRF protection.
+- Session rotation.
+
+Never store authentication tokens in localStorage or sessionStorage.
+
+# 8. FOUR-ROLE RBAC SECURITY ARCHITECTURE
+
+Implement centralized Role-Based Access Control (RBAC).
+
+## Role 1: ADMIN
+
+Responsibilities:
+- Platform-wide management.
+- User management.
+- Role assignment.
+- Account approval.
+- Account suspension.
+- Category management.
+- Idea moderation.
+- Reviewer assignment.
+- Idea approval and rejection.
+- Project oversight.
+- Security monitoring.
+- Audit log access.
+- Platform configuration.
+
+Access:
+Full administrative access, subject to explicit authorization and audit logging.
+
+## Role 2: MEMBER
+
+Responsibilities:
+- Create and submit ideas.
+- Browse ideas.
+- Search and filter.
+- Vote and remove votes.
+- Comment and reply.
+- Edit own eligible content.
+- Participate in projects.
+- Manage own profile.
+- View notifications.
+- Track personal contributions.
+
+Restrictions:
+- Cannot approve ideas.
+- Cannot assign privileged roles.
+- Cannot access other users' private information.
+- Cannot access administrative endpoints.
+
+## Role 3: REVIEWER
+
+Responsibilities:
+- View assigned ideas.
+- Evaluate feasibility.
+- Assess impact.
+- Assess usefulness.
+- Assess complexity.
+- Estimate resources.
+- Add structured evaluation notes.
+- Submit recommendations.
+
+Restrictions:
+- Cannot evaluate unassigned ideas.
+- Cannot independently grant approval.
+- Cannot change platform roles.
+- Cannot access unrelated private projects.
+- Cannot modify administrator decisions.
+
+## Role 4: PROJECT LEAD
+
+Responsibilities:
+- Manage assigned projects.
+- Coordinate project teams.
+- Assign tasks.
+- Set priorities.
+- Manage milestones.
+- Update project progress.
+- Track deadlines.
+- Publish delivery updates.
+- Coordinate launch readiness.
+
+Restrictions:
+- Cannot create projects from unapproved ideas.
+- Cannot manage unrelated projects.
+- Cannot change platform roles.
+- Cannot access global administrator controls.
+
+## Permission Enforcement
+
+Implement permissions at three levels:
+
+1. Frontend: hide or disable unauthorized actions.
+2. Backend: enforce authorization on every protected API.
+3. Database: enforce ownership, relationship and tenant-scope restrictions through controlled queries.
+
+Frontend visibility is not security.
+
+Use centralized middleware and permission policies.
+
+# 9. BACKEND SECURITY IMPLEMENTATION
+
+Treat backend security as the highest development priority.
+
+## 9.1 API Security
+
+Implement:
+- Server-side validation using Zod.
+- Strict input schemas.
+- Output serialization.
+- Authentication middleware.
+- Role authorization middleware.
+- Object ownership checks.
+- Rate limiting.
+- Request size limits.
+- CORS allowlists.
+- CSRF protection where applicable.
+- Secure HTTP headers.
+- Helmet.
+- API versioning.
+- Consistent error handling.
+- Protection against NoSQL injection.
+- Protection against mass assignment.
+- Protection against IDOR.
+- Protection against broken access control.
+- Secure pagination and query limits.
+
+Never trust client-supplied role, user ID, ownership or approval status.
+
+Derive authenticated identity from the verified server-side session.
+
+## 9.2 Encryption & Private Data Protection
+
+Implement encryption at multiple levels.
+
+### Data in Transit
+- HTTPS.
+- TLS 1.2 or higher.
+- Secure API connections.
+- TLS-protected database connections.
+
+### Data at Rest
+- Database encryption at rest.
+- Encrypted backups.
+- Encrypted object storage.
+- Secure storage of secrets.
+
+### Sensitive Field Encryption
+Use authenticated field-level encryption for highly sensitive information where appropriate.
+
+Examples:
+- Private profile information.
+- Confidential project information.
+- Restricted internal documents.
+- Sensitive administrative records.
+
+Use AES-256-GCM or a suitable authenticated encryption standard.
+
+Key management:
+- Use a managed KMS or secure secret-management service.
+- Separate encryption keys from stored data.
+- Implement key rotation.
+- Restrict decryption permissions.
+- Never hardcode encryption keys.
+- Never commit secrets to GitHub.
+
+Password hashes must use Argon2id, not reversible encryption.
+
+## 9.3 Malware Protection & File Upload Security
+
+Build a secure file-upload pipeline.
+
+Before a file becomes accessible:
+
+1. Authenticate the uploader.
+2. Verify upload permission.
+3. Validate file extension.
+4. Validate MIME type.
+5. Inspect file signatures / magic bytes.
+6. Enforce file size limits.
+7. Generate random storage identifiers.
+8. Quarantine the uploaded file.
+9. Scan using ClamAV or a reputable malware-scanning service.
+10. Reject malicious, suspicious or invalid files.
+11. Release clean files into controlled storage.
+12. Record upload and scan results.
+
+Additional requirements:
+- Block executable uploads unless explicitly required.
+- Prevent path traversal.
+- Prevent archive extraction attacks.
+- Prevent public access to quarantined files.
+- Use signed URLs with short expiration.
+- Recheck permissions when downloading files.
+- Record security events.
+
+Do not assume that file extensions alone establish file safety.
+
+## 9.4 Application Security Monitoring
+
+Implement:
+- Failed login monitoring.
+- Suspicious IP activity detection.
+- Repeated registration detection.
+- Unauthorized role-change detection.
+- Suspicious file-upload alerts.
+- Unusual administrative activity monitoring.
+- Session anomaly detection.
+- Security event logs.
+- Incident response procedures.
+
+Do not expose sensitive values in logs.
+
+Never claim malware protection is complete merely because an antivirus scanner is installed. Include layered prevention, detection, isolation and recovery.
+
+# 10. DATABASE ARCHITECTURE
+
+Use MongoDB with Mongoose.
+
+Create normalized, clearly related collections.
+
+### 1. Users
+- _id
+- fullName
+- email
+- passwordHash
+- role
+- accountStatus
+- emailVerified
+- mfaEnabled
+- profile
+- createdAt
+- updatedAt
+
+### 2. EmailVerifications
+- userId
+- tokenHash
+- expiresAt
+- consumedAt
+- createdAt
+
+### 3. AccountApprovals
+- userId
+- requestedRole
+- assignedRole
+- reviewedBy
+- decision
+- reason
+- reviewedAt
+
+### 4. Sessions
+- userId
+- sessionTokenHash
+- deviceInformation
+- expiration
+- revokedAt
+
+### 5. Ideas
+- title
+- problem
+- proposedSolution
+- targetUsers
+- expectedValue
+- category
+- authorId
+- attachments
+- status
+- createdAt
+- updatedAt
+
+### 6. Votes
+- userId
+- ideaId
+- createdAt
+
+Enforce a unique compound index on userId and ideaId to prevent duplicate votes.
+
+### 7. Comments
+- authorId
+- ideaId
+- parentCommentId
+- content
+- createdAt
+- updatedAt
+
+### 8. Evaluations
+- ideaId
+- reviewerId
+- feasibility
+- expectedImpact
+- usefulness
+- complexity
+- requiredResources
+- notes
+- recommendation
+- createdAt
+
+### 9. Projects
+- sourceIdeaId
+- title
+- description
+- projectLeadId
+- teamMembers
+- status
+- startDate
+- targetDate
+
+### 10. Tasks
+- projectId
+- title
+- description
+- ownerId
+- priority
+- deadline
+- status
+
+### 11. Milestones
+- projectId
+- title
+- targetDate
+- completionStatus
+
+### 12. Activities
+- actorId
+- action
+- entityType
+- entityId
+- timestamp
+
+### 13. Notifications
+- recipientId
+- eventType
+- message
+- readStatus
+- createdAt
+
+### 14. AuditLogs
+- actorId
+- action
+- targetType
+- targetId
+- timestamp
+- requestId
+- outcome
+- metadata
+
+Audit logs must be append-only from application workflows and protected against unauthorized modification.
+
+Do not store passwords, raw verification tokens, raw session tokens or encryption keys in ordinary database records.
+
+# 11. CORE APPLICATION MODULES
+
+Build all modules as functional, integrated features.
+
+### A. Idea Management
+- Create ideas.
+- Edit eligible ideas.
+- Attach supporting documents.
+- Manage idea status.
+- Maintain idea history.
+
+### B. Idea Discovery
+- Search.
+- Filters.
+- Category selection.
+- Sorting.
+- Pagination.
+- Idea details.
+
+### C. Discussion & Collaboration
+- Comments.
+- Nested replies.
+- Suggestions.
+- Edit/delete own eligible comments.
+- Discussion history.
+
+### D. Voting
+- Upvote.
+- Remove vote.
+- Prevent duplicate voting.
+- Display engagement statistics.
+- Keep voting independent from approval.
+
+### E. Evaluation Workspace
+- Assigned idea queue.
+- Evaluation criteria.
+- Scoring.
+- Reviewer feedback.
+- Recommendation submission.
+
+### F. Administrator Decision Center
+- Pending approval queue.
+- Approve.
+- Reject.
+- Request improvements.
+- Record decision reasons.
+- Assign reviewers.
+- Maintain decision history.
+
+### G. Project Management
+- Project creation from approved ideas.
+- Team assignment.
+- Task creation.
+- Milestones.
+- Deadlines.
+- Progress tracking.
+- Project activity.
+
+### H. Project Showcase
+- Completed products.
+- Project screenshots.
+- Descriptions.
+- Team credits.
+- Original idea connection.
+- Searchable project pages.
+
+### I. Member Profiles
+- Skills.
+- Interests.
+- Submitted ideas.
+- Comments.
+- Projects.
+- Verified contributions.
+
+### J. Notifications
+- Email notifications.
+- In-app notifications.
+- Read/unread state.
+- Preferences.
+- Relevant activity feed.
+
+# 12. ROLE-SPECIFIC DASHBOARD DESIGN
+
+Create separate dashboard experiences.
+
+**Admin Dashboard**
+- Total users.
+- Pending account approvals.
+- Verified accounts.
+- Active projects.
+- Pending idea decisions.
+- Security alerts.
+- Platform activity.
+- Role management.
+- Audit logs.
+
+**Member Dashboard**
+- My ideas.
+- My votes.
+- My discussions.
+- Idea status.
+- Assigned participation.
+- Recent notifications.
+- Contributions.
+
+**Reviewer Dashboard**
+- Assigned ideas.
+- Pending evaluations.
+- Completed evaluations.
+- Evaluation history.
+- Feedback workspace.
+
+**Project Lead Dashboard**
+- Assigned projects.
+- Team members.
+- Active tasks.
+- Upcoming deadlines.
+- Milestones.
+- Project completion percentage.
+- Project updates.
+
+Ensure each dashboard uses backend-authorized data, not merely frontend filtering.
+
+# 13. APPLICATION ROUTING STRUCTURE
+
+Public routes:
+- /
+- /about
+- /features
+- /security
+- /auth/signin
+- /auth/register/member
+- /auth/register/reviewer
+- /auth/register/project-lead
+- /auth/verify-email
+- /auth/forgot-password
+- /auth/reset-password
+- /auth/pending-approval
+
+Admin routes:
+- /admin/dashboard
+- /admin/users
+- /admin/approvals
+- /admin/roles
+- /admin/ideas
+- /admin/evaluations
+- /admin/projects
+- /admin/audit-logs
+- /admin/security
+
+Member routes:
+- /member/dashboard
+- /member/ideas
+- /member/submit-idea
+- /member/discussions
+- /member/profile
+- /member/notifications
+
+Reviewer routes:
+- /reviewer/dashboard
+- /reviewer/assigned-ideas
+- /reviewer/evaluation
+- /reviewer/history
+
+Project Lead routes:
+- /lead/dashboard
+- /lead/projects
+- /lead/team
+- /lead/tasks
+- /lead/milestones
+- /lead/progress
+
+All protected routes must enforce backend authorization.
+
+# 14. FRONTEND-BACKEND INTEGRATION
+
+Implement real API connections for:
+
+- Registration.
+- Email verification.
+- Administrator approval.
+- Login and logout.
+- Password recovery.
+- User management.
+- Role management.
+- Idea submission.
+- Idea discovery.
+- Voting.
+- Comments.
+- Evaluations.
+- Approval decisions.
+- Project conversion.
+- Task management.
+- Milestones.
+- Notifications.
+- File uploads.
+- Audit records.
+
+Every form must have:
+- Client-side validation.
+- Server-side validation.
+- Loading states.
+- Success feedback.
+- Error feedback.
+- Duplicate submission prevention.
+- Accessible error messages.
+
+Do not use mock data as a replacement for backend functionality.
+
+If an integration is not configured, clearly identify it rather than displaying fabricated success.
+
+# 15. TESTING & SECURITY VERIFICATION
+
+Create a comprehensive test suite.
+
+### Authentication Testing
+- Invalid credentials.
+- Expired verification tokens.
+- Reused tokens.
+- Password reset abuse.
+- Session expiration.
+- Session revocation.
+- MFA enforcement.
+
+### Authorization Testing
+- Member attempting admin access.
+- Reviewer attempting unassigned evaluations.
+- Project Lead accessing unrelated projects.
+- Unauthorized role escalation.
+- Direct API requests bypassing frontend restrictions.
+- IDOR and ownership violations.
+
+### Database Testing
+- Duplicate votes.
+- Invalid relationships.
+- Concurrent updates.
+- Data validation.
+- Unauthorized record access.
+
+### Malware Testing
+- Invalid file signatures.
+- Oversized uploads.
+- Disallowed extensions.
+- Malicious test files using safe test fixtures such as EICAR.
+- Quarantine and rejection workflow.
+- Signed URL expiration.
+
+### Frontend Testing
+- Desktop.
+- Tablet.
+- Mobile.
+- 320px viewport.
+- Navigation.
+- Forms.
+- Accessibility.
+- Animation performance.
+- Reduced-motion support.
+
+### Security Standards
+Use OWASP ASVS as a security verification baseline and OWASP Top 10 as a threat-awareness reference.
+
+Document:
+- Security test results.
+- Vulnerabilities discovered.
+- Remediation.
+- Remaining risks.
+- Deployment readiness.
+
+# 16. PERFORMANCE & PRODUCTION READINESS
+
+Implement:
+- Lazy loading.
+- Code splitting.
+- Image optimization.
+- Database indexes.
+- Efficient aggregation.
+- Server-side pagination.
+- Caching with appropriate invalidation.
+- Optimized animations.
+- Error boundaries.
+- Health-check endpoints.
+- Database backup strategy.
+- Monitoring and alerting.
+
+Avoid exposing private application information in client-side bundles.
+
+# 17. DEVELOPMENT EXECUTION PHASES
+
+Follow this implementation sequence.
+
+**Phase 1 — Architecture**
+- Analyze requirements.
+- Create system architecture.
+- Define modules.
+- Design role-permission matrix.
+- Design database relationships.
+- Define security threat model.
+
+**Phase 2 — Design System**
+- Create brand identity.
+- Build spatial UI design system.
+- Create reusable components.
+- Design responsive layouts.
+- Implement animation standards.
+
+**Phase 3 — Authentication**
+- Separate registration experiences.
+- Secure sign-in.
+- Email verification.
+- Admin approval.
+- RBAC.
+- Password recovery.
+- MFA.
+
+**Phase 4 — Backend Security**
+- API architecture.
+- Validation.
+- Authorization.
+- Encryption.
+- Secure file uploads.
+- Malware scanning.
+- Audit logging.
+
+**Phase 5 — Core Modules**
+- Ideas.
+- Discussions.
+- Voting.
+- Evaluations.
+- Admin decisions.
+- Projects.
+- Tasks.
+- Milestones.
+
+**Phase 6 — Dashboard Integration**
+- Four separate dashboards.
+- Real database data.
+- Notifications.
+- Real-time updates.
+
+**Phase 7 — Testing**
+- Functional testing.
+- Security testing.
+- Permission testing.
+- Responsive testing.
+- Performance testing.
+
+**Phase 8 — Deployment**
+- Production configuration.
+- Environment variables.
+- Database deployment.
+- Email domain verification.
+- Storage security.
+- CI/CD.
+- Monitoring.
+- Documentation.
+
+# 18. REQUIRED PROJECT STRUCTURE
+
+Use a modular folder structure similar to:
+
+```text
+IDEORA/
+├── frontend/
+│   ├── app/
+│   │   ├── auth/
+│   │   ├── admin/
+│   │   ├── member/
+│   │   ├── reviewer/
+│   │   ├── lead/
+│   │   └── api/
+│   ├── components/
+│   │   ├── ui/
+│   │   ├── spatial/
+│   │   ├── animations/
+│   │   ├── forms/
+│   │   └── dashboards/
+│   ├── hooks/
+│   ├── services/
+│   ├── schemas/
+│   └── types/
+│
+├── backend/
+│   ├── config/
+│   ├── models/
+│   ├── controllers/
+│   ├── routes/
+│   ├── middleware/
+│   ├── services/
+│   │   ├── auth/
+│   │   ├── email/
+│   │   ├── encryption/
+│   │   ├── malware/
+│   │   └── audit/
+│   ├── policies/
+│   ├── validators/
+│   ├── utils/
+│   └── tests/
+│
+├── infrastructure/
+│   ├── deployment/
+│   ├── monitoring/
+│   └── security/
+│
+├── docs/
+│   ├── architecture.md
+│   ├── database.md
+│   ├── api-documentation.md
+│   ├── security.md
+│   ├── permissions.md
+│   └── deployment.md
+│
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+Adapt this structure to the selected framework without mixing authentication, business logic and database access into one layer.
+
+# 19. FINAL DELIVERY REQUIREMENTS
+
+Deliver a complete, working IDEORA application with:
+
+1. Premium interactive spatial frontend.
+2. Responsive landing page and dashboards.
+3. Four separate registration experiences.
+4. Secure sign-in and account recovery.
+5. Email ownership verification.
+6. Administrator-controlled account approval.
+7. Four-role RBAC architecture.
+8. Secure backend APIs.
+9. Encrypted sensitive data.
+10. Malware-scanned file uploads.
+11. Complete MongoDB database integration.
+12. Idea submission, discovery and collaboration.
+13. Voting and evaluation.
+14. Admin decision workflow.
+15. Project conversion and management.
+16. Task and milestone tracking.
+17. Member profiles and contributions.
+18. Notifications and activity history.
+19. Security and functional testing.
+20. Deployment and technical documentation.
+
+# 20. STRICT DEVELOPMENT RULES
+
+- Do not build a static-only prototype.
+- Do not use fake authentication.
+- Do not trust frontend-only role restrictions.
+- Do not allow public admin registration.
+- Do not allow self-assigned privileged roles.
+- Do not store plaintext passwords.
+- Do not store authentication tokens in localStorage.
+- Do not expose secrets in frontend code.
+- Do not store sensitive data without appropriate protection.
+- Do not allow unscanned files into public storage.
+- Do not automatically approve ideas based on votes.
+- Do not allow reviewers to access unassigned ideas.
+- Do not allow project leads to control unrelated projects.
+- Do not fabricate successful API responses.
+- Do not sacrifice accessibility or performance for animation.
+- Do not claim production security without documented testing.
+
+For every major implementation, provide its architecture, source code, integration method, validation and testing evidence.
+
+**Work in small, verifiable implementation stages. Do not skip security architecture to prioritize visual development.**
+
+# FINAL PRODUCT OBJECTIVE
+
+Create IDEORA as a premium, enterprise-quality internal innovation ecosystem where ideas are transformed into real products through collaboration, transparent evaluation, secure governance and structured project execution.
+
+**IDEORA — Ideas Are Only the Beginning.**
+
+**Build What Matters. Make It Real.**

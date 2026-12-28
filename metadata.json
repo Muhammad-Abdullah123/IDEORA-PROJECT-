@@ -1,0 +1,6 @@
+{
+  "name": "IDEORA",
+  "description": "Enterprise-grade internal innovation and product development platform by Tech Dastak — From Imagination to Execution.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

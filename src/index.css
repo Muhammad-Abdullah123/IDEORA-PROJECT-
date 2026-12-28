@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-obsidian: #090B10;
+  --color-sidebar: #0D1320;
+  --color-surface: #111722;
+  --color-elevated: #192333;
+  --color-ideora-orange: #FF762E;
+  --color-ideora-blue: #438BFF;
+  --color-ideora-violet: #9B7BFF;
+  --color-ideora-cyan: #39D5D6;
+  --color-ink: #F5F7FA;
+  --color-ink-muted: #A5B0C0;
+  --color-line: #293548;
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #090B10;
+  --bg-sidebar: #0D1320;
+  --bg-card: #111722;
+  --bg-elevated: #192333;
+  --accent-admin: #FF762E;
+  --accent-member: #438BFF;
+  --accent-reviewer: #9B7BFF;
+  --accent-lead: #39D5D6;
+  --text-primary: #F5F7FA;
+  --text-secondary: #A5B0C0;
+  --border-hairline: #293548;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle glassmorphic panel without heavy glow clutter */
+.obsidian-card {
+  background-color: rgba(17, 23, 34, 0.88);
+  border: 1px solid #293548;
+  backdrop-filter: blur(12px);
+}
+
+.obsidian-elevated {
+  background-color: rgba(25, 35, 51, 0.92);
+  border: 1px solid #293548;
+  backdrop-filter: blur(16px);
+}
+
+/* Refined dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090B10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #293548;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a4a63;
+}
+
+/* WCAG 2.2 AA Focus ring */
+:focus-visible {
+  outline: 2px solid #FF762E;
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Smooth gradient backdrops for authentication & registration forms */
+.auth-gradient-default {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(255, 118, 46, 0.12), transparent 65%),
+    linear-gradient(160deg, #0b1120 0%, #090b10 50%, #0d1526 100%);
+}
+
+.auth-gradient-admin {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(255, 118, 46, 0.16), transparent 65%),
+    linear-gradient(160deg, #101422 0%, #090b10 52%, #13111c 100%);
+}
+
+.auth-gradient-member {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(67, 139, 255, 0.16), transparent 65%),
+    linear-gradient(160deg, #0b1326 0%, #090b10 52%, #0c182c 100%);
+}
+
+.auth-gradient-reviewer {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(155, 123, 255, 0.16), transparent 65%),
+    linear-gradient(160deg, #111126 0%, #090b10 52%, #141229 100%);
+}
+
+.auth-gradient-lead {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(57, 213, 214, 0.14), transparent 65%),
+    linear-gradient(160deg, #0a1724 0%, #090b10 52%, #0b1b26 100%);
+}
