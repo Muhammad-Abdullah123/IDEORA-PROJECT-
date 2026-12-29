@@ -504,6 +504,11 @@ export function createApiApp(): express.Express {
   app.use('/api', csrfGuard);
 
   // Health & system readiness (public, non-sensitive)
+  app.get(['/favicon.ico', '/favicon.svg'], (_req, res) => {
+    res.type('image/svg+xml');
+    res.send(fs.readFileSync(path.resolve(process.cwd(), 'public/favicon.svg'), 'utf8'));
+  });
+
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true, service: 'ideora-api', timestamp: new Date().toISOString() });
   });
