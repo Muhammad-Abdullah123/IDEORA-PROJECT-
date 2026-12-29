@@ -253,20 +253,39 @@ class IdeoraStore {
   }
 
   private load(): IdeoraDatabase {
-    try {
-      if (fs.existsSync(STORE_PATH)) {
-        const raw = fs.readFileSync(STORE_PATH, 'utf8');
-        const parsed = JSON.parse(raw) as IdeoraDatabase;
-        if (parsed && parsed.schemaVersion === 2 && Array.isArray(parsed.users) && Array.isArray(parsed.ideas)) {
-          return parsed;
-        }
-      }
-    } catch {
-      // Fallback to a clean empty database if the file cannot be read
+    // A missing store is a first-run condition. A present but invalid store is
+    // a recovery condition and must never be silently overwritten.
+    if (!fs.existsSync(STORE_PATH)) {
+      const empty = buildEmptyDatabase();
+      this.persistSync(empty);
+      return empty;
     }
-    const empty = buildEmptyDatabase();
-    this.persistSync(empty);
-    return empty;
+
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(fs.readFileSync(STORE_PATH, 'utf8'));
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : 'Unknown read/parse error';
+      throw new Error(`IDEORA data store is unreadable at ${STORE_PATH}. Preserve the file and restore it from a verified backup. Details: ${detail}`);
+    }
+
+    const candidate = parsed as Partial<IdeoraDatabase> | null;
+    const requiredArrays: (keyof IdeoraDatabase)[] = [
+      'users', 'sessions', 'emailVerifications', 'passwordResets',
+      'accountApprovals', 'invitations', 'uploadedFiles', 'ideas', 'votes',
+      'comments', 'evaluations', 'projects', 'tasks', 'milestones',
+      'notifications', 'auditLogs', 'securityEvents',
+    ];
+
+    if (
+      !candidate ||
+      candidate.schemaVersion !== 2 ||
+      requiredArrays.some((field) => !Array.isArray(candidate[field]))
+    ) {
+      throw new Error(`IDEORA data store at ${STORE_PATH} has an unsupported or invalid schema. Preserve the file and run a verified recovery or migration; it was not overwritten.`);
+    }
+
+    return candidate as IdeoraDatabase;
   }
 
   private persistSync(snapshot: IdeoraDatabase = this.data): void {
