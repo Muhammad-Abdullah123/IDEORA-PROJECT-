@@ -110,9 +110,11 @@ async function dispatchEmail(params: {
   if (!isSmtpConfigured()) {
     // Honest fallback when external SMTP credentials are not configured in runtime secrets
     return {
-      delivered: true,
+      // A preview URL is not an email delivery. Keep this false so callers
+      // and audit logs do not report SMTP success when no message was sent.
+      delivered: false,
       mode: 'preview_outbox',
-      messageId: `local-${Date.now()}`,
+      messageId: '',
       previewLink: process.env.NODE_ENV === 'production' ? undefined : params.previewLink,
     };
   }
