@@ -4,11 +4,13 @@ import path from 'node:path';
 import express from 'express';
 import { createServer as createViteServer } from 'vite';
 import { createApiApp } from './server/app';
+import { assertProductionSecurityConfiguration } from './server/security/crypto';
 
 const PORT = Number(process.env.PORT || 3000);
 const isProduction = process.env.NODE_ENV === 'production';
 
 async function bootstrap() {
+  assertProductionSecurityConfiguration();
   const app = createApiApp();
 
   if (!isProduction) {
