@@ -34,6 +34,28 @@ test('password policy accepts strong passphrases and blocks short/compromised pa
   assert.ok(strong.score >= 3);
 });
 
+test('production refuses ephemeral encryption and signing keys', () => {
+  const previousNodeEnv = process.env.NODE_ENV;
+  const previousFieldKey = process.env.FIELD_ENCRYPTION_KEY;
+  const previousSigningSecret = process.env.SESSION_SIGNING_SECRET;
+
+  try {
+    process.env.NODE_ENV = 'production';
+    delete process.env.FIELD_ENCRYPTION_KEY;
+    delete process.env.SESSION_SIGNING_SECRET;
+
+    assert.throws(() => encryptField('sensitive-data'), /FIELD_ENCRYPTION_KEY/);
+    assert.throws(() => signDownloadToken('file_123', Date.now() + 60_000), /SESSION_SIGNING_SECRET/);
+  } finally {
+    if (previousNodeEnv === undefined) delete process.env.NODE_ENV;
+    else process.env.NODE_ENV = previousNodeEnv;
+    if (previousFieldKey === undefined) delete process.env.FIELD_ENCRYPTION_KEY;
+    else process.env.FIELD_ENCRYPTION_KEY = previousFieldKey;
+    if (previousSigningSecret === undefined) delete process.env.SESSION_SIGNING_SECRET;
+    else process.env.SESSION_SIGNING_SECRET = previousSigningSecret;
+  }
+});
+
 test('scrypt password hashing produces unique salts and verifies accurately', () => {
   const pass = 'harbor-signal-protocol-84!';
   const hashA = hashPassword(pass);

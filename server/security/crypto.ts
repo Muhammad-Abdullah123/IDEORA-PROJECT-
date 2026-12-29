@@ -7,27 +7,49 @@ const SCRYPT_P = 1;
 const SCRYPT_KEYLEN = 64;
 const SALT_BYTES = 16;
 
-// Ephemeral CSPRNG fallback keys if env vars are not set (never persisted to disk)
+// Ephemeral keys are allowed only for local development and tests.
+// Production must use stable, externally managed secrets so encrypted data and
+// signed tokens remain valid across process restarts.
 const fallbackFieldKey = crypto.randomBytes(32);
 const fallbackSigningKey = crypto.randomBytes(32);
+const MIN_SECRET_LENGTH = 32;
 
-function deriveKey(raw: string | undefined, fallback: Buffer, purpose: string): Buffer {
-  if (raw && raw.trim().length >= 16) {
+function deriveKey(raw: string | undefined, fallback: Buffer, purpose: string, envName: string): Buffer {
+  if (raw && raw.trim().length >= MIN_SECRET_LENGTH) {
     return crypto.createHash('sha256').update(`${purpose}:${raw.trim()}`).digest();
+  }
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error(`${envName} must be configured with at least ${MIN_SECRET_LENGTH} characters in production`);
   }
   return crypto.createHash('sha256').update(`${purpose}:${fallback.toString('hex')}`).digest();
 }
 
 export function getFieldEncryptionKey(): Buffer {
-  return deriveKey(process.env.FIELD_ENCRYPTION_KEY, fallbackFieldKey, 'ideora-aes-256-gcm');
+  return deriveKey(process.env.FIELD_ENCRYPTION_KEY, fallbackFieldKey, 'ideora-aes-256-gcm', 'FIELD_ENCRYPTION_KEY');
 }
 
 export function getSigningKey(): Buffer {
-  return deriveKey(process.env.SESSION_SIGNING_SECRET, fallbackSigningKey, 'ideora-hmac-signing');
+  return deriveKey(process.env.SESSION_SIGNING_SECRET, fallbackSigningKey, 'ideora-hmac-signing', 'SESSION_SIGNING_SECRET');
 }
 
 export function isFieldEncryptionConfigured(): boolean {
-  return Boolean(process.env.FIELD_ENCRYPTION_KEY && process.env.FIELD_ENCRYPTION_KEY.trim().length >= 16);
+  return Boolean(process.env.FIELD_ENCRYPTION_KEY && process.env.FIELD_ENCRYPTION_KEY.trim().length >= MIN_SECRET_LENGTH);
+}
+
+export function isSessionSigningSecretConfigured(): boolean {
+  return Boolean(process.env.SESSION_SIGNING_SECRET && process.env.SESSION_SIGNING_SECRET.trim().length >= MIN_SECRET_LENGTH);
+}
+
+export function assertProductionSecurityConfiguration(): void {
+  if (process.env.NODE_ENV !== 'production') return;
+
+  const missing: string[] = [];
+  if (!isFieldEncryptionConfigured()) missing.push('FIELD_ENCRYPTION_KEY');
+  if (!isSessionSigningSecretConfigured()) missing.push('SESSION_SIGNING_SECRET');
+
+  if (missing.length > 0) {
+    throw new Error(`Missing or weak production security secrets: ${missing.join(', ')}. Configure stable secrets before starting IDEORA.`);
+  }
 }
 
 /**
